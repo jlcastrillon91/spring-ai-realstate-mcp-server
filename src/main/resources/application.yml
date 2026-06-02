@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: realestatecopilot
+
+  ai:
+    ollama:
+      base-url: http://127.0.0.1:11434
+      chat:
+        options:
+          model: granite4:3b
+          temperature: 0.1
+    mcp:
+      client:
+        toolcallback:
+          enabled: true
+        sse:
+          connections:
+            mcp_server:
+              url: http://localhost:8081
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework.ai.mcp: DEBUG
+    io.modelcontextprotocol: DEBUG
